@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Appu kuttan  💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .next {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .no {
+      background: #ff6b6b;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="card" id="page1">
+    <h1>Hi Appuboo! 💕</h1>
+    <p>
+      Hope you’re doing good today 😊 <br> 
+      I just wanted to ask you something…  <br>
+      why do you look so cute today?<br>
+      Okay okay, real question coming next.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="card" id="page2" style="display:none;">
+    <h1>So… 👀</h1>
+    <p>Will you be my Valentine? 💘</p>
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" id="noBtn">NO ❌</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="card" id="page3" style="display:none;">
+    <h1>YAYYYYY!!! 🥰🎉</h1>
+    <p>
+      I knew it 😌💞   <br>
+      Congratulations, you are officially stuck with me this Valentine’s and forever  ❤️   <br>
+      Get ready for love, chaos, and unlimited ummmas 😘
+    </p>
+   
+  </div>
+
+  <script>
+    function nextPage() {
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "block";
+    }
+
+    function yesClicked() {
+      document.getElementById("page2").style.display = "none";
+      document.getElementById("page3").style.display = "block";
+    }
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
